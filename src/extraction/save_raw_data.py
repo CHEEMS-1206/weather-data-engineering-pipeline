@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-RAW_DATA_DIR = PROJECT_ROOT / "data" / "bronze" / "weather_raw"
+RAW_DATA_DIR = PROJECT_ROOT / "data" / "bronze" / "weather_data_raw"
 
 
 def save_raw_data(city_name, weather_data):

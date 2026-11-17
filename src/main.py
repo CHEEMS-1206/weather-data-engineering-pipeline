@@ -11,7 +11,7 @@ def main():
         city_name = city["city"]
 
         try:
-            print(f"Fetching weather for {city_name}...")
+            print(f"Fetching weather data for {city_name}...")
 
             weather_data = fetch_weather(city)
 
