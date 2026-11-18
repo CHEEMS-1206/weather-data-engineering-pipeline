@@ -225,3 +225,4 @@ __marimo__/
 
 # project data layer 
 data/bronze/weather_data_raw
+data/silver/weather_data_cleaned
