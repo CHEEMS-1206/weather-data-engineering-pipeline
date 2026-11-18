@@ -10,6 +10,7 @@ from src.transformation.weather_data_cleaner import (
     clean_weather_dataframe
 )
 
+from src.transformation.parquet_writer import save_to_parquet
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DATA_DIR = PROJECT_ROOT / "data" / "bronze" / "weather_data_raw"
@@ -37,8 +38,12 @@ def test_weather_transformation():
 
     df = clean_weather_dataframe(df)
 
+    output_file = save_to_parquet(df)
+
     print(df)
+    print(f"Silver data saved at: {output_file}")
 
     assert not df.empty
     assert "temperature_celsius" in df.columns
     assert "observation_time" in df.columns
+    assert output_file.exists()
