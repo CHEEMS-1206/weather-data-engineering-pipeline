@@ -1,2 +1,10 @@
+# STEP 1 -> Fetching data
 requests
 python-dotenv
+
+# STEP 2 -> Validation 
+pytest
+
+# STEP 3 -> Transformation
+pandas 
+pyarrow
