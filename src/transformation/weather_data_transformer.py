@@ -1,3 +1,5 @@
+import pandas as pd
+
 def transform_weather_data(data, city_name):
 
     current = data["current"]
@@ -19,3 +21,8 @@ def transform_weather_data(data, city_name):
     }
 
     return transformed_data
+
+def create_weather_dataframe(records):
+    df = pd.DataFrame(records)
+
+    return df
