@@ -11,6 +11,8 @@ def clean_weather_dataframe(df):
         errors="coerce"
     )
 
+    df["observation_date"] = df["observation_time"].dt.strftime("%Y-%m-%d")
+
     # Convert numeric columns
     numeric_columns = [
         "latitude",
