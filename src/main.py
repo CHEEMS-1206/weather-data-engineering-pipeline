@@ -11,7 +11,7 @@ from src.transformation.weather_data_transformer import (
     create_weather_dataframe
 )
 from src.transformation.weather_data_cleaner import clean_weather_dataframe
-from src.transformation.parquet_writer import save_to_parquet
+from src.loading.parquet_writer import save_to_parquet
 
 logger = get_logger("weather_pipeline")
 
