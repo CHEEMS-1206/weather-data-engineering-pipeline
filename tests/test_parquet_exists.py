@@ -1,17 +1,36 @@
+
 import pandas as pd
+from pathlib import Path
 
-file_path = "data/silver/weather_data_cleaned/weather_data.parquet"
+silver_path = Path("data/silver/weather_data_cleaned")
 
-df = pd.read_parquet(
-    file_path,
-    engine="pyarrow"
-)
+# Find all Parquet files recursively
+parquet_files = list(silver_path.rglob("*.parquet"))
 
-print("Data:")
-print(df)
+if not parquet_files:
+    print("No Parquet files found in Silver layer.")
+else:
+    # Read all partitioned Parquet files together
+    df = pd.read_parquet(
+        silver_path,
+        engine="pyarrow"
+    )
 
-print("\nData types:")
-print(df.dtypes)
+    print("Data:")
+    print(df)
 
-print("\nNumber of records:")
-print(len(df))
+    print("\nData types:")
+    print(df.dtypes)
+
+    print("\nNumber of records:")
+    print(len(df))
+
+    print("\nRecords per city:")
+    print(df.groupby("city").size())
+
+    print("\nDuplicate observations:")
+    print(
+        df.duplicated(
+            subset=["city", "observation_time_utc"]
+        ).sum()
+    )

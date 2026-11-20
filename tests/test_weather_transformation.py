@@ -10,7 +10,7 @@ from src.transformation.weather_data_cleaner import (
     clean_weather_dataframe
 )
 
-from src.transformation.parquet_writer import save_to_parquet
+from src.loading.parquet_writer import save_to_parquet
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DATA_DIR = PROJECT_ROOT / "data" / "bronze" / "weather_data_raw"
