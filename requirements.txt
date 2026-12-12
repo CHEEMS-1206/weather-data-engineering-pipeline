@@ -8,3 +8,6 @@ pytest
 # STEP 3 -> Transformation
 pandas 
 pyarrow
+
+# STEP 4 -> GOLD storing
+duckDB
