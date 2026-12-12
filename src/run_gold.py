@@ -1,6 +1,17 @@
 
 import pandas as pd
 
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+SILVER_DATA_DIR = (
+    PROJECT_ROOT
+    / "data"
+    / "silver"
+    / "weather_data_cleaned"
+)
+
 from src.gold.gold_transformer import (
     create_gold_weather_observations,
     create_gold_city_daily_summary,
@@ -19,7 +30,7 @@ def run_gold_pipeline():
     # The Silver writer may have merged new observations
     # with previously stored observations.
     silver_df = pd.read_parquet(
-        "data/silver/weather_data_cleaned",
+        SILVER_DATA_DIR,
         engine="pyarrow"
     )
 
