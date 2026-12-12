@@ -8,12 +8,16 @@ from src.gold.gold_transformer import (
 )
 
 from src.gold.gold_writer import save_all_gold_datasets
+from src.database.duckdb_manager import create_database
 
 
-def main():
+def run_gold_pipeline():
 
-    print("Reading Silver data...")
+    print("\n========== GOLD PIPELINE STARTED ==========")
 
+    # Always read the complete Silver dataset.
+    # The Silver writer may have merged new observations
+    # with previously stored observations.
     silver_df = pd.read_parquet(
         "data/silver/weather_data_cleaned",
         engine="pyarrow"
@@ -21,8 +25,7 @@ def main():
 
     print(f"Silver records loaded: {len(silver_df)}")
 
-    print("\nTransforming Gold datasets...")
-
+    # Transform
     observations_df = create_gold_weather_observations(
         silver_df
     )
@@ -35,24 +38,28 @@ def main():
         silver_df
     )
 
-    print("\nGold dataset record counts:")
-    print("Weather observations:", len(observations_df))
+    print("\nGold record counts:")
+    print("Observations:", len(observations_df))
     print("Daily summary:", len(daily_summary_df))
     print("City comparison:", len(city_comparison_df))
 
-    print("\nSaving Gold datasets...")
-
+    # Persist Gold datasets
     saved_files = save_all_gold_datasets(
         observations_df,
         daily_summary_df,
         city_comparison_df
     )
 
+    print("\nGold datasets saved:")
+
     for dataset_name, file_path in saved_files.items():
         print(f"{dataset_name}: {file_path}")
 
-    print("\nGold layer execution completed!")
+    # Refresh DuckDB tables from the newly generated Gold data.
+    create_database()
+
+    print("\n========== GOLD PIPELINE COMPLETED ==========")
 
 
 if __name__ == "__main__":
-    main()
+    run_gold_pipeline()

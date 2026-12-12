@@ -15,6 +15,8 @@ from src.transformation.weather_data_transformer import (
 from src.transformation.weather_data_cleaner import clean_weather_dataframe
 from src.loading.parquet_writer import save_to_parquet
 
+from src.run_gold import run_gold_pipeline
+
 
 logger = get_logger("weather_pipeline")
 
@@ -115,6 +117,12 @@ def main():
             logger.info(
                 f"Silver data successfully saved: {output_dir}"
             )
+
+            logger.info("Starting Gold and DuckDB processing")
+
+            run_gold_pipeline()
+
+            logger.info("Gold and DuckDB processing completed")
 
         except Exception:
             stats["failed"] += 1
